@@ -1,0 +1,159 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = "Bryan Han's personal website." } = Astro.props;
+const pageTitle = title ? `${title} | Bryan Han` : 'Bryan Han';
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/', label: 'Home' },
+  { href: '/games/', label: 'Games' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="preload" href="/fonts/Minecraftia-Regular.ttf" as="font" type="font/ttf" crossorigin />
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <header>
+      <nav>
+        {
+          nav.map(({ href, label }) => (
+            <a href={href} aria-current={path === href ? 'page' : undefined}>
+              {label}
+            </a>
+          ))
+        }
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer>© {new Date().getFullYear()} Bryan Han</footer>
+  </body>
+</html>
+
+<style is:global>
+  @font-face {
+    font-family: 'Minecraftia';
+    src: url('/fonts/Minecraftia-Regular.ttf') format('truetype');
+    font-display: swap;
+  }
+
+  :root {
+    --panel: rgb(20 24 40 / 0.78);
+    --text: #f4f6ff;
+    --muted: #b9c2e0;
+    --accent: #9be564;
+    --pixel: 'Minecraftia', ui-monospace, monospace;
+    color-scheme: dark;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    margin: 0;
+    min-height: 100%;
+  }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 24px 16px;
+    color: var(--text);
+    font: 16px/1.6 system-ui, -apple-system, 'Segoe UI', sans-serif;
+    background: #3a7bd5 url('/background.png') center / cover no-repeat fixed;
+    image-rendering: pixelated;
+  }
+
+  header,
+  main,
+  footer {
+    width: 100%;
+    max-width: 720px;
+  }
+
+  main {
+    padding: 36px;
+    background: var(--panel);
+    border: 4px solid rgb(0 0 0 / 0.6);
+    box-shadow: 6px 6px 0 rgb(0 0 0 / 0.35);
+  }
+
+  /* Minecraftia is crispest at multiples of 12px. */
+  h1,
+  h2,
+  nav,
+  footer {
+    font-family: var(--pixel);
+    font-weight: normal;
+    -webkit-font-smoothing: none;
+  }
+
+  h1 {
+    font-size: 48px;
+    line-height: 1.2;
+    margin: 0 0 24px;
+  }
+
+  h2 {
+    font-size: 24px;
+    margin: 36px 0 12px;
+  }
+
+  a {
+    color: var(--accent);
+  }
+
+  nav {
+    display: flex;
+    gap: 12px;
+    font-size: 12px;
+  }
+
+  nav a {
+    padding: 8px 12px 4px;
+    color: var(--text);
+    text-decoration: none;
+    background: var(--panel);
+    border: 2px solid rgb(0 0 0 / 0.6);
+  }
+
+  nav a:hover,
+  nav a[aria-current='page'] {
+    color: #111;
+    background: var(--accent);
+  }
+
+  footer {
+    font-size: 12px;
+    margin-top: auto;
+    text-align: center;
+    text-shadow: 2px 2px 0 rgb(0 0 0 / 0.5);
+  }
+
+  @media (max-width: 520px) {
+    main {
+      padding: 24px;
+    }
+    h1 {
+      font-size: 36px;
+    }
+  }
+</style>
