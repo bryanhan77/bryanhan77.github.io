@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+
+// Add an entry here for each game page you create in src/pages/games/.
+const games: { href: string; name: string; blurb: string }[] = [];
+---
+
+<Base title="Games" description="Small browser games by Bryan Han.">
+  <h1>Games</h1>
+  {
+    games.length === 0 ? (
+      <p>Coming soon.</p>
+    ) : (
+      <ul>
+        {games.map((g) => (
+          <li>
+            <a href={g.href}>{g.name}</a>: {g.blurb}
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</Base>
