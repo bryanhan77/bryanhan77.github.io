@@ -1,0 +1,78 @@
+---
+// The resume, laid out like a note in macOS Notes: folder sidebar on the left, note on the right.
+import { existsSync } from 'node:fs';
+import { resume } from '../data/resume';
+
+// Only offer the download when public/resume.pdf exists.
+const hasPdf = existsSync(new URL('../../public/resume.pdf', import.meta.url));
+const preview = resume.sections[0]?.entries?.[0]?.heading ?? '';
+---
+
+<div class="notes">
+  <aside class="notes-side" aria-label="Notes folders">
+    <p class="notes-folder">Notes</p>
+    <div class="notes-item is-selected" aria-current="true">
+      <span class="notes-item-title">Resume</span>
+      <span class="notes-item-meta"><span>{resume.updated}</span> {preview}</span>
+    </div>
+  </aside>
+
+  <article class="notes-page">
+    <div class="notes-bar">
+      <span class="notes-date">{resume.updated}</span>
+      {
+        hasPdf && (
+          <a class="notes-download" href="/resume.pdf" download="Bryan_Han_Resume.pdf">
+            Download PDF
+          </a>
+        )
+      }
+    </div>
+
+    <div class="notes-body">
+      <h1 class="notes-title">{resume.name}</h1>
+      {
+        resume.contact.length > 0 && (
+          <p class="notes-contact">
+            {resume.contact.map((c, i) => (
+              <>
+                {i > 0 && ' · '}
+                <a href={c.href} target="_blank" rel="noopener">{c.label}</a>
+              </>
+            ))}
+          </p>
+        )
+      }
+
+      {
+        resume.sections.map((s) => (
+          <section class="notes-section">
+            <h2>{s.title}</h2>
+            {s.entries?.map((e) => (
+              <div class="notes-entry">
+                <p class="notes-entry-head">
+                  <strong>{e.heading}</strong>
+                  {e.where && <span class="notes-muted">{e.where}</span>}
+                </p>
+                {(e.sub || e.when) && (
+                  <p class="notes-entry-sub">
+                    <em>{e.sub}</em>
+                    {e.when && <span class="notes-muted">{e.when}</span>}
+                  </p>
+                )}
+                {e.bullets && (
+                  <ul>
+                    {e.bullets.map((b) => (
+                      <li>{b}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            ))}
+            {s.lines?.map((l) => <p>{l}</p>)}
+          </section>
+        ))
+      }
+    </div>
+  </article>
+</div>

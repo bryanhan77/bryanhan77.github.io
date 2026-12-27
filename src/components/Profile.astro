@@ -1,0 +1,44 @@
+---
+// Profile window: portrait with basic info beside it, and a speech bubble from the portrait below.
+import { profile } from '../data/profile';
+
+const rows = [
+  {
+    label: 'Location',
+    icon: 'M8 1.5a4.5 4.5 0 0 0-4.5 4.5c0 3.4 4.5 8.5 4.5 8.5s4.5-5.1 4.5-8.5A4.5 4.5 0 0 0 8 1.5zm0 6.2a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4z',
+    text: profile.location,
+  },
+  {
+    label: 'School',
+    icon: 'M8 2 .5 5.8 8 9.6l6-3.05V11h1.5V5.8zM3.5 8.6v2.9C3.5 12.9 5.6 14 8 14s4.5-1.1 4.5-2.5V8.6L8 10.9z',
+    text: profile.school,
+  },
+];
+const jobIcon =
+  'M6 2.5h4A1.5 1.5 0 0 1 11.5 4v1H14a1 1 0 0 1 1 1v6.5a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h2.5V4A1.5 1.5 0 0 1 6 2.5zM6 4v1h4V4z';
+---
+
+<div class="profile">
+  <div class="profile-head">
+    <img class="profile-portrait" src="/portrait.png" alt={`Portrait of ${profile.name}`} width="128" height="128" />
+    <div class="profile-info">
+      <h1 class="profile-name">{profile.name}</h1>
+      {
+        rows.map((row) => (
+          <p class="profile-row">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d={row.icon} /></svg>
+            <span><span class="sr-only">{row.label}: </span>{row.text}</span>
+          </p>
+        ))
+      }
+      <p class="profile-row">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d={jobIcon} /></svg>
+        <span><span class="sr-only">Job: </span>{profile.job.title} at <a href={profile.job.url} target="_blank" rel="noopener">{profile.job.company}</a></span>
+      </p>
+    </div>
+  </div>
+
+  <div class="profile-bubble">
+    {profile.bubble.map((p) => <p set:html={p} />)}
+  </div>
+</div>

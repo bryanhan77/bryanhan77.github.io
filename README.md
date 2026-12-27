@@ -21,10 +21,15 @@ Pushing to `main` deploys. `.github/workflows/deploy.yml` builds the site and pu
 ## Layout
 
 ```
-src/layouts/Base.astro    shared page shell: nav, footer, global styles
-src/pages/index.astro     home page
-src/pages/games/          games section (each file becomes a page)
-public/                   copied as-is: CNAME, favicon, background, fonts
+src/layouts/Base.astro          page shell: head, global styles, wallpaper
+src/components/Desktop.astro    the desktop: menu bar, window contents, dock
+src/components/                 MenuBar, Dock, Window, AppIcon
+src/data/apps.ts                dock apps and the games list
+src/scripts/desktop.ts          window manager (open, drag, minimize, zoom, menus, clock)
+src/styles/desktop.css          desktop styles
+src/pages/index.astro           home: desktop with the About window open
+src/pages/games/index.astro     /games/: desktop with the Games window open
+public/                         copied as-is: CNAME, portrait.png (tab icon), wallpaper
 ```
 
 ## Adding a game
@@ -34,4 +39,4 @@ public/                   copied as-is: CNAME, favicon, background, fonts
 2. Create `src/pages/games/<name>.astro` that uses the `Base` layout and renders the component. Framework
    components need a client directive such as `client:only="react"` or `client:visible`, so only that page
    loads the game's JavaScript.
-3. Add an entry to the `games` list in `src/pages/games/index.astro`.
+3. Add an entry to the `games` list in `src/data/apps.ts`; it shows up in the Games window.

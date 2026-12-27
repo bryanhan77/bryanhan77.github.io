@@ -1,0 +1,48 @@
+---
+// Channel-style page: header, grid of recent uploads, and an in-window player.
+import { fetchChannel, youtubeChannelUrl } from '../data/youtube';
+
+const channel = await fetchChannel();
+const fmtDate = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+const fmtViews = (n: number) =>
+  `${new Intl.NumberFormat('en-US', { notation: 'compact' }).format(n)} view${n === 1 ? '' : 's'}`;
+---
+
+<div class="channel" data-channel>
+  <div class="ch-browse" data-ch-browse>
+    <header class="ch-head">
+      <img class="ch-avatar" src="/youtube-avatar.jpg" alt="" width="64" height="64" />
+      <h1 class="ch-name">{channel.title}</h1>
+      <a class="ch-subscribe" href={`${youtubeChannelUrl}?sub_confirmation=1`} target="_blank" rel="noopener">Subscribe</a>
+    </header>
+
+    {
+      channel.videos.length === 0 ? (
+        <p class="ch-empty">
+          Videos couldn't be loaded. <a href={youtubeChannelUrl} target="_blank" rel="noopener">Open the channel on YouTube</a>.
+        </p>
+      ) : (
+        <ul class="ch-grid">
+          {channel.videos.map((v) => (
+            <li>
+              <button type="button" class="ch-card" data-video={v.id} data-title={v.title}>
+                <img class="ch-thumb" src={v.thumb} alt="" loading="lazy" />
+                <span class="ch-title">{v.title}</span>
+                <span class="ch-info">
+                  {v.views !== null && <>{fmtViews(v.views)} · </>}
+                  {fmtDate.format(v.published)}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+
+  <div class="ch-watch" data-ch-watch hidden>
+    <button type="button" class="ch-back" data-ch-back>← All videos</button>
+    <div class="ch-player" data-ch-player></div>
+    <h2 class="ch-watch-title" data-ch-watch-title></h2>
+  </div>
+</div>

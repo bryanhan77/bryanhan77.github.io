@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Daily rebuild so the YouTube grid picks up new uploads (12:00 UTC).
+  schedule:
+    - cron: '0 12 * * *'
 
 permissions:
   contents: read
@@ -19,6 +22,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      # Last successful YouTube feeds (one file per channel), so a failed fetch uses it instead of failing the build.
+      # Saved under a new key each run; restores the most recent one.
+      - uses: actions/cache@v6
+        with:
+          path: .cache/youtube-feed*.xml
+          key: youtube-feed-${{ github.run_id }}
+          restore-keys: youtube-feed-
       - uses: withastro/action@v6
 
   deploy:
