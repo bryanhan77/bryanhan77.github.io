@@ -695,39 +695,53 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 8px 14px;
-  border-bottom: 1px solid var(--win-line);
+  padding: 10px 14px;
+  background: var(--win-bar);
+  border-top: 1px solid var(--win-line);
 }
 
 .mail-send {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 28px;
-  padding: 0;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  height: 30px;
+  padding: 0 14px 0 12px;
   border: 0;
-  border-radius: 6px;
-  background: none;
-  color: var(--win-text);
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
   cursor: pointer;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.15);
+  transition: filter 0.12s, transform 0.12s;
 }
 
 .mail-send:hover:not(:disabled) {
-  background: var(--win-line);
+  filter: brightness(1.08);
+}
+
+.mail-send:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 .mail-send:disabled {
-  opacity: 0.35;
+  opacity: 0.4;
   cursor: default;
+  box-shadow: none;
 }
 
 .mail-send:focus-visible {
   outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .mail-send svg {
-  width: 19px;
-  height: 19px;
+  width: 15px;
+  height: 15px;
   fill: currentColor;
 }
 

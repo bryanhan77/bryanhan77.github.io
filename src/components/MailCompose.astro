@@ -6,15 +6,6 @@ const ready = web3formsAccessKey !== '';
 ---
 
 <form class="mail" data-mail data-key={web3formsAccessKey} novalidate>
-  <div class="mail-bar">
-    <button type="submit" class="mail-send" disabled={!ready} aria-label="Send">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z" /></svg>
-    </button>
-    <p class="mail-status" data-mail-status role="status" aria-live="polite">
-      {!ready && 'The contact form isn’t set up yet.'}
-    </p>
-  </div>
-
   <div class="mail-fields">
     <div class="mail-row">
       <span class="mail-label">To:</span>
@@ -38,4 +29,14 @@ const ready = web3formsAccessKey !== '';
   <input type="checkbox" name="botcheck" class="mail-trap" tabindex="-1" autocomplete="off" />
 
   <textarea name="message" class="mail-body" required maxlength="5000" aria-label="Message"></textarea>
+
+  <div class="mail-bar">
+    <p class="mail-status" data-mail-status role="status" aria-live="polite">
+      {!ready && 'The contact form isn’t set up yet.'}
+    </p>
+    <button type="submit" class="mail-send" disabled={!ready}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z" /></svg>
+      Send
+    </button>
+  </div>
 </form>
