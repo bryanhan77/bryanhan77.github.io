@@ -1,11 +1,45 @@
 ---
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { profile } from '../data/profile';
+import { linkApps } from '../data/apps';
+import { youtubeChannelUrl } from '../data/youtube';
+
 interface Props {
   title?: string;
   description?: string;
+  /** Link-preview image, a path under public/. Defaults to /og.png if it exists, else the portrait. */
+  image?: string;
+  /** Keep the page out of search results (e.g. the 404 page). */
+  noindex?: boolean;
 }
 
-const { title, description = "Bryan Han's personal website." } = Astro.props;
-const pageTitle = title ? `${title} | Bryan Han` : 'Bryan Han';
+// A 1200×630 screenshot at public/og.png gets a large preview card; until then the portrait is used.
+const hasOgImage = existsSync(join(process.cwd(), 'public', 'og.png'));
+const {
+  title,
+  description = 'Bryan Han: software engineer in Boston. Games, YouTube videos, resume and contact.',
+  image = hasOgImage ? '/og.png' : '/portrait.png',
+  noindex = false,
+} = Astro.props;
+const pageTitle = title ? `${title} | ${profile.name}` : profile.name;
+const site = Astro.site!;
+const canonical = new URL(Astro.url.pathname, site).href;
+const imageUrl = new URL(image, site).href;
+const largeImage = image === '/og.png';
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  url: site.href,
+  image: new URL('/portrait.png', site).href,
+  jobTitle: profile.job.title,
+  worksFor: { '@type': 'Organization', name: profile.job.company, url: profile.job.url },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: profile.school },
+  address: { '@type': 'PostalAddress', addressLocality: profile.location },
+  sameAs: [...linkApps.map((a) => a.href), youtubeChannelUrl],
+};
 ---
 
 <!doctype html>
@@ -13,10 +47,24 @@ const pageTitle = title ? `${title} | Bryan Han` : 'Bryan Han';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
     <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/png" sizes="256x256" href="/portrait.png" />
     <link rel="apple-touch-icon" href="/portrait.png" />
-    <title>{pageTitle}</title>
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    {largeImage && <meta property="og:image:width" content="1200" />}
+    {largeImage && <meta property="og:image:height" content="630" />}
+    <meta name="twitter:card" content={largeImage ? 'summary_large_image' : 'summary'} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(person)} />
   </head>
   <body>
     <slot />

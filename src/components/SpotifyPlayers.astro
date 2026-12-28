@@ -1,0 +1,66 @@
+---
+// Body of the Spotify window, laid out like Spotify's web player: a "Your Library" sidebar and a
+// main panel holding the selected item's embedded player, which shows its own cover and title.
+// Links come from spotifyEmbeds (src/data/apps.ts); src/scripts/spotify.ts switches between them.
+import { fetchSpotifyItems } from '../data/spotify';
+
+const items = await fetchSpotifyItems();
+const allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+---
+
+<div class="sp" data-spotify>
+  <aside class="sp-side" aria-label="Your Library">
+    <h2 class="sp-side-head">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <g fill="currentColor">
+          <rect x="2" y="2" width="2" height="20" />
+          <rect x="7" y="2" width="2" height="20" />
+          <rect x="19" y="1.5" width="2" height="20" transform="rotate(-25 21 21.5)" />
+        </g>
+      </svg>
+      Your Library
+    </h2>
+    <ul class="sp-lib">
+      {
+        items.map((it, i) => (
+          <li>
+            <button type="button" class="sp-item" data-sp-item aria-pressed={String(i === 0)}>
+              {it.cover ? <img class="sp-thumb" src={it.cover} alt="" loading="lazy" /> : <span class="sp-thumb" />}
+              <span class="sp-item-text">
+                <span class="sp-item-title">{it.title}</span>
+                <span class="sp-item-sub">{it.kind}</span>
+              </span>
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+  </aside>
+
+  <div class="sp-main" data-sp-main>
+    {items.length === 0 && <p class="sp-empty">Coming soon.</p>}
+    {
+      items.map((it, i) => (
+        <section
+          class:list={['sp-page', { 'is-compact': it.compact }]}
+          data-sp-page
+          hidden={i !== 0}
+          style={it.cover ? `--cover: url("${it.cover}")` : undefined}
+        >
+          <div
+            class="sp-player"
+            data-sp-player
+            data-embed={it.embed}
+            data-height={it.compact ? 152 : 352}
+            data-title={`${it.title} on Spotify`}
+          >
+            {/* Only the selected item's player exists, so switching stops the one playing. */}
+            {i === 0 && (
+              <iframe src={it.embed} height={it.compact ? 152 : 352} title={`${it.title} on Spotify`} loading="lazy" allow={allow} />
+            )}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+</div>

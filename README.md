@@ -27,10 +27,16 @@ src/components/                 MenuBar, Dock, Window, AppIcon
 src/data/apps.ts                dock apps and the games list
 src/scripts/desktop.ts          window manager (open, drag, minimize, zoom, menus, clock)
 src/styles/desktop.css          desktop styles
-src/pages/index.astro           home: desktop with the About window open
-src/pages/games/index.astro     /games/: desktop with the Games window open
-public/                         copied as-is: CNAME, portrait.png (tab icon), wallpaper
+src/pages/index.astro           home: desktop with the Profile window open
+src/pages/[app].astro           /resume/, /contact/, /youtube/, /games/: desktop with that window open
+                                (each window's `path` in src/data/apps.ts; the URL follows the front window)
+src/pages/404.astro             "Not Found" window for unknown URLs
+public/                         copied as-is: CNAME, robots.txt, portrait.png (tab icon), og.png (link
+                                preview, 1200×630 screenshot), wallpaper
 ```
+
+Link-preview (Open Graph) tags, the canonical URL and Person structured data are set in `Base.astro`; the
+sitemap comes from `@astrojs/sitemap`. Retake `public/og.png` if the Profile window changes a lot.
 
 ## Adding a game
 

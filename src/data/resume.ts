@@ -1,5 +1,5 @@
 // Resume content shown in the Notes window. PLACEHOLDER: replace with the real resume.
-// To offer a PDF download too, put the file at public/resume.pdf (the button appears automatically).
+// TODO: PDF download is turned off for now; see the TODO in src/components/NotesResume.astro.
 
 export interface ResumeEntry {
   /** e.g. company or school */
@@ -24,31 +24,48 @@ export const resume = {
   /** Shown in the note's date bar and the sidebar. */
   updated: 'December 2026',
   /** Shown under the name. Keep this to what you're happy to have public. */
-  contact: [{ label: 'GitHub', href: 'https://github.com/bryanhan77' }],
+  contact: [] as { label: string; href: string }[],
   sections: [
     {
-      title: 'Experience',
+      title: '💼 Experience',
       entries: [
         {
-          heading: 'Company',
-          sub: 'Role',
-          when: 'Start – End',
-          where: 'City, ST',
-          bullets: ['What you built or improved, and the result.', 'Another accomplishment.'],
+          heading: 'Zagaran Software',
+          sub: 'Software Engineer',
+          when: 'July 2024 – Present',
+          where: 'Boston, MA',
         },
       ],
     },
     {
-      title: 'Education',
-      entries: [{ heading: 'School', sub: 'Degree', when: 'Year', where: 'City, ST' }],
+      title: '🎓 Education',
+      entries: [
+        {
+          heading: 'Harvard College',
+          sub: 'Bachelor’s in Computer Science, Secondary in Economics',
+          when: 'May 2024',
+          where: 'Cambridge, MA',
+        },
+      ],
     },
     {
-      title: 'Projects',
-      entries: [{ heading: 'Project name', sub: 'Tech stack', bullets: ['What it does.'] }],
+      title: '🛠️ Projects',
+      entries: [
+        {
+          heading: 'Personal Website',
+          sub: 'Astro, TypeScript, CSS',
+          bullets: [
+            'A portfolio styled as a macOS desktop, with draggable app windows, a Dock and a resume in Notes, deployed to GitHub Pages.',
+          ],
+        },
+      ],
     },
     {
-      title: 'Skills',
-      lines: ['Languages: …', 'Frameworks & tools: …'],
+      title: '⚡ Skills',
+      lines: [
+        'Languages: Python, C/C++, C#, Java, TypeScript, JavaScript, HTML/CSS',
+        'Frameworks & Technologies: Django, Vue, React, Flask, Angular, Astro, .NET, PostgreSQL',
+      ],
     },
   ] satisfies ResumeSection[],
 };

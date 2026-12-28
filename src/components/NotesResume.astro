@@ -1,10 +1,12 @@
 ---
 // The resume, laid out like a note in macOS Notes: folder sidebar on the left, note on the right.
-import { existsSync } from 'node:fs';
+// import { existsSync } from 'node:fs';
 import { resume } from '../data/resume';
 
-// Only offer the download when public/resume.pdf exists.
-const hasPdf = existsSync(new URL('../../public/resume.pdf', import.meta.url));
+// TODO: resume PDF download. Turned off for now; the button markup below and its .notes-download styles are kept.
+// To turn it on: add public/resume.pdf, restore the existsSync import above and use this line instead:
+//   const hasPdf = existsSync(new URL('../../public/resume.pdf', import.meta.url));
+const hasPdf = false;
 const preview = resume.sections[0]?.entries?.[0]?.heading ?? '';
 ---
 
@@ -69,7 +71,17 @@ const preview = resume.sections[0]?.entries?.[0]?.heading ?? '';
                 )}
               </div>
             ))}
-            {s.lines?.map((l) => <p>{l}</p>)}
+            {s.lines?.map((l) => {
+              // "Label: rest" renders the label in bold.
+              const i = l.indexOf(': ');
+              return i > 0 ? (
+                <p>
+                  <strong>{l.slice(0, i + 1)}</strong> {l.slice(i + 2)}
+                </p>
+              ) : (
+                <p>{l}</p>
+              );
+            })}
           </section>
         ))
       }

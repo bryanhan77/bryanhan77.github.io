@@ -29,6 +29,12 @@ jobs:
           path: .cache/youtube-feed*.xml
           key: youtube-feed-${{ github.run_id }}
           restore-keys: youtube-feed-
+      # Same for the Spotify window's album titles and covers.
+      - uses: actions/cache@v6
+        with:
+          path: .cache/spotify-oembed.json
+          key: spotify-oembed-${{ github.run_id }}
+          restore-keys: spotify-oembed-
       - uses: withastro/action@v6
 
   deploy:

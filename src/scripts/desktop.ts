@@ -2,11 +2,14 @@
 
 const MENUBAR_H = 26;
 const DEFAULT_APP_NAME = 'Bryan Han';
+const SITE_TITLE = 'Bryan Han';
 const narrow = window.matchMedia('(max-width: 640px)');
 
 interface Win {
   id: string;
   title: string;
+  /** URL of the window's own page (data-path); none for page-specific windows like "Not Found". */
+  path: string | undefined;
   el: HTMLElement;
   dockItem: HTMLElement | null;
   open: boolean;
@@ -48,6 +51,7 @@ function init(desktop: HTMLElement) {
     const win: Win = {
       id,
       title: el.querySelector('.title')?.textContent ?? id,
+      path: el.dataset.path,
       el,
       dockItem: desktop.querySelector<HTMLElement>(`.dock-item[data-app="${id}"]`),
       open: false,
@@ -65,6 +69,19 @@ function init(desktop: HTMLElement) {
       w.dockItem?.classList.toggle('is-running', w.open);
     }
     appName.textContent = active ? active.title : DEFAULT_APP_NAME;
+    syncUrl();
+  }
+
+  /**
+   * Keeps the address bar and tab title on the front window's page, so the URL can be shared.
+   * replaceState, not pushState: focusing windows shouldn't fill up the back button's history.
+   * A window without a path (e.g. "Not Found") leaves the URL as it is.
+   */
+  function syncUrl() {
+    if (active && !active.path) return;
+    const path = active?.path ?? '/';
+    document.title = path === '/' ? SITE_TITLE : `${active!.title} | ${SITE_TITLE}`;
+    if (location.pathname !== path) history.replaceState(null, '', path + location.search + location.hash);
   }
 
   function topmost(): Win | null {
@@ -207,8 +224,8 @@ function init(desktop: HTMLElement) {
     }
   }
 
-  // Dock: one click opens, restores or focuses.
-  for (const btn of desktop.querySelectorAll<HTMLButtonElement>('.dock-btn')) {
+  // Dock: one click opens, restores or focuses. [data-open-app] buttons inside windows do the same.
+  for (const btn of desktop.querySelectorAll<HTMLButtonElement>('.dock-btn, [data-open-app]')) {
     btn.addEventListener('click', () => activate(btn));
   }
 
@@ -287,6 +304,8 @@ function init(desktop: HTMLElement) {
   tick();
   setInterval(tick, 15_000);
 
-  refresh();
+  // Opening a window refreshes on its own. Refreshing first, with no window in front, would reset the
+  // URL to / before the page's own window opens (and the 404 page would lose its URL).
   if (desktop.dataset.open) openWin(desktop.dataset.open);
+  else refresh();
 }
