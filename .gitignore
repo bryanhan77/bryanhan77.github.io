@@ -2,6 +2,8 @@
 dist/
 # generated types
 .astro/
+# build caches (e.g. saved YouTube feed)
+.cache/
 
 # dependencies
 node_modules/

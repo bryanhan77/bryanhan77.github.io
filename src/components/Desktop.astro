@@ -1,0 +1,86 @@
+---
+import '../styles/desktop.css';
+import MenuBar from './MenuBar.astro';
+import Dock from './Dock.astro';
+import Window from './Window.astro';
+import ChannelGrid from './ChannelGrid.astro';
+import NotesResume from './NotesResume.astro';
+import MailCompose from './MailCompose.astro';
+import Profile from './Profile.astro';
+import SpotifyPlayers from './SpotifyPlayers.astro';
+import { appById, games } from '../data/apps';
+
+interface Props {
+  /** Id of a window to open when the page loads. */
+  open?: string;
+}
+
+const { open } = Astro.props;
+---
+
+<div class="desktop" data-open={open}>
+  <MenuBar />
+
+  <div class="windows">
+    <Window app={appById('about')} width={500}>
+      <Profile />
+    </Window>
+
+    <Window app={appById('games')} width={440}>
+      <h1>Games</h1>
+      {
+        games.length === 0 ? (
+          <p>Coming soon.</p>
+        ) : (
+          <ul>
+            {games.map((g) => (
+              <li>
+                <a href={g.href}>{g.name}</a>: {g.blurb}
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </Window>
+
+    <Window app={appById('youtube')} width={760}>
+      <ChannelGrid />
+    </Window>
+
+    <Window app={appById('spotify')} width={860} flush>
+      <SpotifyPlayers />
+    </Window>
+
+    <Window app={appById('resume')} width={820} flush>
+      <NotesResume />
+    </Window>
+
+    <Window app={appById('mail')} width={560} flush>
+      <MailCompose />
+    </Window>
+
+    <!-- Extra windows for a single page, e.g. the 404 page's "Not Found". -->
+    <slot name="windows" />
+  </div>
+
+  <Dock />
+</div>
+
+<noscript>
+  <style>
+    body { overflow: auto; }
+    .desktop { position: static; min-height: 100vh; padding: 40px 16px 110px; }
+    .mb-menu, .traffic, .dock-sep { display: none !important; }
+    .windows { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+    .window, .window[hidden] { display: flex !important; position: static !important; animation: none !important; }
+    .dock-btn { pointer-events: none; }
+  </style>
+</noscript>
+
+<script>
+  import '../scripts/desktop.ts';
+  import '../scripts/dock-order.ts';
+  import '../scripts/channel.ts';
+  import '../scripts/spotify.ts';
+  import '../scripts/mail.ts';
+</script>

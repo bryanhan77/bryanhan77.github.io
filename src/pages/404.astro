@@ -1,0 +1,30 @@
+---
+// GitHub Pages serves dist/404.html for any URL that doesn't exist.
+import Base from '../layouts/Base.astro';
+import Desktop from '../components/Desktop.astro';
+import Window from '../components/Window.astro';
+import type { App } from '../data/apps';
+
+const notFound: App = { id: 'notfound', title: 'Not Found', icon: 'about', kind: 'window' };
+---
+
+<Base title="Not Found" description="This page doesn't exist." noindex>
+  <Desktop open="notfound">
+    <Window slot="windows" app={notFound} width={380}>
+      <div class="notfound">
+        <svg class="notfound-icon" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="20" cy="20" r="13" />
+          <path d="M29.5 29.5 42 42" />
+        </svg>
+        <div>
+          <h1>Page not found</h1>
+          <p>The page you’re looking for couldn’t be found. It may have moved, or the link may be mistyped.</p>
+          <div class="notfound-actions">
+            <button type="button" data-open-app data-app="resume" data-kind="window">Open Resume</button>
+            <button type="button" class="is-default" data-open-app data-app="about" data-kind="window">Open Profile</button>
+          </div>
+        </div>
+      </div>
+    </Window>
+  </Desktop>
+</Base>

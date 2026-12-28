@@ -1,0 +1,50 @@
+---
+import { apps } from '../data/apps';
+---
+
+<header class="menubar">
+  <div class="mb-left">
+    <div class="mb-menu">
+      <button type="button" class="mb-item mb-logo" data-menu="site" aria-haspopup="menu" aria-expanded="false" aria-label="Site menu">
+        <img class="logo-mark" src="/pear.png" alt="" width="16" height="16" />
+      </button>
+      <div class="mb-dropdown" data-dropdown="site" role="menu" hidden>
+        <button type="button" role="menuitem" data-app="about" data-kind="window">About This Site</button>
+        <hr />
+        <button type="button" role="menuitem" data-cmd="reset-dock">Reset Dock</button>
+        <hr />
+        <a role="menuitem" href="https://github.com/bryanhan77" target="_blank" rel="noopener">View Source on GitHub</a>
+      </div>
+    </div>
+
+    <span class="mb-app" id="mb-app">Bryan Han</span>
+
+    <div class="mb-menu mb-optional">
+      <button type="button" class="mb-item" data-menu="go" aria-haspopup="menu" aria-expanded="false">Go</button>
+      <div class="mb-dropdown" data-dropdown="go" role="menu" hidden>
+        {
+          apps.map((app) => (
+            <button type="button" role="menuitem" data-app={app.id} data-kind={app.kind} data-href={app.href}>
+              {app.title}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="mb-menu mb-optional">
+      <button type="button" class="mb-item" data-menu="window" aria-haspopup="menu" aria-expanded="false">Window</button>
+      <div class="mb-dropdown" data-dropdown="window" role="menu" hidden>
+        <button type="button" role="menuitem" data-cmd="minimize">Minimize</button>
+        <button type="button" role="menuitem" data-cmd="zoom">Zoom</button>
+        <button type="button" role="menuitem" data-cmd="close">Close Window</button>
+        <hr />
+        <button type="button" role="menuitem" data-cmd="close-all">Close All</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="mb-right">
+    <time id="clock"><span class="clock-date"></span> <span class="clock-time"></span></time>
+  </div>
+</header>

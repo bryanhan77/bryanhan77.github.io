@@ -1,0 +1,44 @@
+---
+import type { App } from '../data/apps';
+
+interface Props {
+  app: App;
+  /** Preferred width in px; capped to the viewport. */
+  width?: number;
+  /** Drop the body padding, for content with its own layout (e.g. the Notes resume). */
+  flush?: boolean;
+}
+
+const { app, width = 520, flush = false } = Astro.props;
+const titleId = `win-${app.id}-title`;
+---
+
+<section
+  class="window"
+  id={`win-${app.id}`}
+  data-app={app.id}
+  data-path={app.path}
+  role="dialog"
+  aria-labelledby={titleId}
+  tabindex="-1"
+  style={`--w: ${width}px`}
+  hidden
+>
+  <header class="titlebar">
+    <div class="traffic">
+      <button type="button" class="tl tl-close" data-action="close" aria-label="Close">
+        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 3.5l5 5M8.5 3.5l-5 5" /></svg>
+      </button>
+      <button type="button" class="tl tl-min" data-action="minimize" aria-label="Minimize">
+        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6h7" /></svg>
+      </button>
+      <button type="button" class="tl tl-zoom" data-action="zoom" aria-label="Zoom">
+        <svg viewBox="0 0 12 12" aria-hidden="true"><path class="fill" d="M3 3h4.5L3 7.5zM9 9H4.5L9 4.5z" /></svg>
+      </button>
+    </div>
+    <h2 class="title" id={titleId}>{app.title}</h2>
+  </header>
+  <div class:list={['window-body', { 'is-flush': flush }]}>
+    <slot />
+  </div>
+</section>

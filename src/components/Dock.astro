@@ -1,0 +1,37 @@
+---
+// Always visible (never auto-hides), so it can't be mistaken for the visitor's own dock.
+import AppIcon from './AppIcon.astro';
+import { windowApps, linkApps, type App } from '../data/apps';
+
+const groups: App[][] = [windowApps, linkApps];
+---
+
+<nav class="dock-wrap" aria-label="Dock">
+  <ul class="dock">
+    {
+      groups.map((group, i) => (
+        <>
+          {i > 0 && <li class="dock-sep" aria-hidden="true" />}
+          {group.map((app) => (
+            <li class="dock-item" data-app={app.id}>
+              <button
+                type="button"
+                class="dock-btn"
+                data-app={app.id}
+                data-kind={app.kind}
+                data-href={app.href}
+                aria-label={app.kind === 'link' ? `${app.title} (opens in a new tab)` : app.title}
+              >
+                <AppIcon name={app.icon} />
+              </button>
+              <span class="dock-label" aria-hidden="true">
+                {app.title}
+              </span>
+              <span class="dock-dot" aria-hidden="true" />
+            </li>
+          ))}
+        </>
+      ))
+    }
+  </ul>
+</nav>

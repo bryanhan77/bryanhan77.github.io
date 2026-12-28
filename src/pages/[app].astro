@@ -1,0 +1,19 @@
+---
+// One page per window (/resume/, /contact/, /youtube/, /games/): the desktop with that window open.
+// The profile window lives at / (src/pages/index.astro).
+import type { GetStaticPaths } from 'astro';
+import Base from '../layouts/Base.astro';
+import Desktop from '../components/Desktop.astro';
+import { windowApps } from '../data/apps';
+
+export const getStaticPaths = (() =>
+  windowApps
+    .filter((app) => app.path && app.path !== '/')
+    .map((app) => ({ params: { app: app.path!.replace(/\//g, '') }, props: { app } }))) satisfies GetStaticPaths;
+
+const { app } = Astro.props;
+---
+
+<Base title={app.title} description={app.description}>
+  <Desktop open={app.id} />
+</Base>
