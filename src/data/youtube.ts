@@ -7,7 +7,9 @@
 //
 // The feed often answers 503 at random. Every successful fetch is saved under .cache/
 // (git-ignored; carried between GitHub Actions runs by actions/cache), and a failed fetch falls
-// back to that saved copy.
+// back to that saved copy. If there is no saved copy either (the first run, or after GitHub
+// evicts the cache), the snapshot committed in src/data/youtube-seed/<channelId>.xml is used.
+// When you add a channel, save its feed there too.
 
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
@@ -63,6 +65,14 @@ async function readCache(channelId: string): Promise<string | null> {
   }
 }
 
+async function readSeed(channelId: string): Promise<string | null> {
+  try {
+    return await readFile(join(process.cwd(), 'src', 'data', 'youtube-seed', `${channelId}.xml`), 'utf8');
+  } catch {
+    return null;
+  }
+}
+
 async function writeCache(channelId: string, xml: string) {
   try {
     const file = cacheFile(channelId);
@@ -101,6 +111,11 @@ async function getFeed(channelId: string): Promise<string | null> {
     if (saved) {
       console.warn(`[youtube] feed fetch failed for ${channelId} (${err}); using saved copy`);
       return saved;
+    }
+    const seed = await readSeed(channelId);
+    if (seed) {
+      console.warn(`[youtube] feed fetch failed for ${channelId} (${err}); using committed snapshot`);
+      return seed;
     }
     // On CI with nothing saved, fail the build so the last good deploy stays live instead
     // of publishing an empty grid. Locally, fall back to an empty grid.
