@@ -1,7 +1,6 @@
 ---
-// One page per window (/resume/, /contact/, /youtube/, /games/hunt-the-wumpus/): the desktop with that
-// window open. A rest parameter, so a window's path can be nested. The profile window lives at /
-// (src/pages/index.astro).
+// One page per window (/resume/, /contact/, /youtube/, /hunt-the-wumpus/): the desktop with that window open.
+// The profile window lives at / (src/pages/index.astro).
 import type { GetStaticPaths } from 'astro';
 import Base from '../layouts/Base.astro';
 import Desktop from '../components/Desktop.astro';
@@ -10,7 +9,7 @@ import { windowApps } from '../data/apps';
 export const getStaticPaths = (() =>
   windowApps
     .filter((app) => app.path && app.path !== '/')
-    .map((app) => ({ params: { app: app.path!.replace(/^\/|\/$/g, '') }, props: { app } }))) satisfies GetStaticPaths;
+    .map((app) => ({ params: { app: app.path!.replace(/\//g, '') }, props: { app } }))) satisfies GetStaticPaths;
 
 const { app } = Astro.props;
 ---

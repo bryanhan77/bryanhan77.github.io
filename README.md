@@ -28,7 +28,7 @@ src/data/apps.ts                dock apps (games included)
 src/scripts/desktop.ts          window manager (open, drag, minimize, zoom, menus, clock)
 src/styles/desktop.css          desktop styles
 src/pages/index.astro           home: desktop with the Profile window open
-src/pages/[...app].astro        /resume/, /contact/, /youtube/, /games/hunt-the-wumpus/: desktop with that
+src/pages/[app].astro           /resume/, /contact/, /youtube/, /hunt-the-wumpus/: desktop with that
                                 window open (each window's `path` in src/data/apps.ts; the URL follows
                                 the front window)
 src/pages/404.astro             "Not Found" window for unknown URLs
@@ -45,7 +45,7 @@ Each game is its own app: a dock icon that opens a desktop window, with its own 
 
 1. Write the game as a component in `src/components/games/`: an Astro component with a `<canvas>` and a
    `<script>`, with the game code in `src/scripts/<game>/`.
-2. Add an entry to `apps` in `src/data/apps.ts` with a `path` such as `/games/<name>/`, and give it an icon
+2. Add an entry to `apps` in `src/data/apps.ts` with a `path` such as `/<name>/`, and give it an icon
    in `src/components/AppIcon.astro`. It gets a dock icon and a page at that path.
 3. Render it in `src/components/Desktop.astro`: `<Window app={appById('<id>')} width={720} flush>`.
 4. Listen for keys on the game's window element, so the game only gets them while its window is in front.

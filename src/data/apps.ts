@@ -53,7 +53,7 @@ export const apps: App[] = [
     title: 'Hunt the Wumpus',
     icon: 'wumpus',
     kind: 'window',
-    path: '/games/hunt-the-wumpus/',
+    path: '/hunt-the-wumpus/',
     description: 'Hunt the Wumpus: a cavern, a beast and a single arrow. A browser game by Bryan Han.',
   },
   // Instagram and LinkedIn refuse to load inside other sites, so these open in a new tab.
