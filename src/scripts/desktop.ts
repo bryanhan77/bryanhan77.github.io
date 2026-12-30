@@ -274,7 +274,8 @@ function init(desktop: HTMLElement) {
   });
 
   document.addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape') return;
+    // Window contents that use Esc themselves (e.g. a game's menus) call preventDefault.
+    if (e.key !== 'Escape' || e.defaultPrevented) return;
     if (openMenu) {
       const btn = openMenu;
       setMenu(null);

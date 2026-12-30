@@ -8,7 +8,8 @@ import NotesResume from './NotesResume.astro';
 import MailCompose from './MailCompose.astro';
 import Profile from './Profile.astro';
 import SpotifyPlayers from './SpotifyPlayers.astro';
-import { appById, games } from '../data/apps';
+import HuntTheWumpus from './games/HuntTheWumpus.astro';
+import { appById } from '../data/apps';
 
 interface Props {
   /** Id of a window to open when the page loads. */
@@ -26,21 +27,8 @@ const { open } = Astro.props;
       <Profile />
     </Window>
 
-    <Window app={appById('games')} width={440}>
-      <h1>Games</h1>
-      {
-        games.length === 0 ? (
-          <p>Coming soon.</p>
-        ) : (
-          <ul>
-            {games.map((g) => (
-              <li>
-                <a href={g.href}>{g.name}</a>: {g.blurb}
-              </li>
-            ))}
-          </ul>
-        )
-      }
+    <Window app={appById('wumpus')} width={720} flush>
+      <HuntTheWumpus />
     </Window>
 
     <Window app={appById('youtube')} width={760}>
