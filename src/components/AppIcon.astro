@@ -1,6 +1,6 @@
 ---
-// App icons: rounded squares. GitHub is an SVG mark; About uses public/portrait.png and
-// the others use images in public/icons/.
+// App icons: rounded squares. GitHub is an SVG mark; About uses public/portrait.png, Hunt the Wumpus its cover
+// art next to the game's sprites, and the others images in public/icons/.
 import type { AppIconName } from '../data/apps';
 
 interface Props {
@@ -11,7 +11,7 @@ const { name } = Astro.props;
 
 const images: Record<Exclude<AppIconName, 'github'>, string> = {
   about: '/portrait.png',
-  games: '/icons/app-store.png',
+  wumpus: '/games/hunt-the-wumpus/app-cover.png',
   youtube: '/icons/youtube.png',
   spotify: '/icons/spotify.png',
   resume: '/icons/notes.png',

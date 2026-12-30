@@ -1,0 +1,16 @@
+---
+// Hunt the Wumpus, drawn on a canvas. The game itself lives in src/scripts/wumpus/.
+// IM Fell English (17th-century English printing type, SIL Open Font License), hosted with the site.
+import '@fontsource/im-fell-english/latin-400.css';
+---
+
+<div class="wumpus" data-wumpus>
+  <p class="wumpus-bar wumpus-hint" data-wumpus-hint></p>
+  <canvas width="640" height="448" aria-label="Hunt the Wumpus game. Use the keyboard to play."></canvas>
+  <p class="wumpus-bar wumpus-status" data-wumpus-status aria-live="polite"></p>
+  <p class="wumpus-touch">Hunt the Wumpus is played with a keyboard.</p>
+</div>
+
+<script>
+  import '../../scripts/wumpus/index.ts';
+</script>

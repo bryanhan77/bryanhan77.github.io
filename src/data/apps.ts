@@ -1,4 +1,4 @@
-export type AppIconName = 'about' | 'games' | 'youtube' | 'spotify' | 'resume' | 'mail' | 'github' | 'instagram' | 'linkedin';
+export type AppIconName = 'about' | 'wumpus' | 'youtube' | 'spotify' | 'resume' | 'mail' | 'github' | 'instagram' | 'linkedin';
 
 export interface App {
   id: string;
@@ -49,12 +49,12 @@ export const apps: App[] = [
     description: 'Music Bryan Han is listening to.',
   },
   {
-    id: 'games',
-    title: 'Games',
-    icon: 'games',
+    id: 'wumpus',
+    title: 'Hunt the Wumpus',
+    icon: 'wumpus',
     kind: 'window',
-    path: '/games/',
-    description: 'Small browser games by Bryan Han.',
+    path: '/hunt-the-wumpus/',
+    description: 'Hunt the Wumpus: a cavern, a beast and a single arrow. A browser game by Bryan Han.',
   },
   // Instagram and LinkedIn refuse to load inside other sites, so these open in a new tab.
   { id: 'github', title: 'GitHub', icon: 'github', kind: 'link', href: 'https://github.com/bryanhan77' },
@@ -71,8 +71,6 @@ export const appById = (id: string): App => {
   return app;
 };
 
-// Add an entry here for each game page you create in src/pages/games/.
-export const games: { href: string; name: string; blurb: string }[] = [];
 
 // Spotify share links (Share → Copy link) for playlists, albums, tracks, artists or episodes.
 // Each becomes an embedded player in the Spotify window; `compact` gives the short 152px player,

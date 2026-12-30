@@ -796,7 +796,7 @@
 }
 
 .app-icon--about { background: #fff; }
-.app-icon--games { background: #1d8cf8; }
+.app-icon--wumpus { background: #060607; }
 .app-icon--youtube { background: #fff; }
 .app-icon--resume { background: #fdfdfb; }
 .app-icon--mail { background: #1a8cff; }
@@ -1358,5 +1358,73 @@
   .window,
   .dock-item.is-launching .app-icon {
     animation: none;
+  }
+}
+
+/* ---------- hunt the wumpus ---------- */
+
+/* Hunt the Wumpus: dark in both color schemes. The canvas keeps its 10:7 shape and fits the window. */
+.wumpus {
+  display: flex;
+  flex-direction: column;
+  background: #060607;
+  color: #ece6d8;
+}
+
+.wumpus canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 10 / 7;
+  /* The window's own max height, less the title bar, the key hints above and the status line below. */
+  max-height: calc(100vh - var(--menubar-h) - 110px - 38px - 72px);
+  object-fit: contain;
+}
+
+.window.is-max .wumpus {
+  height: 100%;
+}
+
+.window.is-max .wumpus canvas {
+  flex: 1;
+  min-height: 0;
+  aspect-ratio: auto;
+  max-height: none;
+}
+
+.window-body .wumpus-bar {
+  flex: none;
+  margin: 0;
+  padding: 7px 14px 8px;
+  font-family: 'IM Fell English', ui-serif, Georgia, serif;
+  font-size: 15px;
+  line-height: 1.35;
+  min-height: calc(1.35em + 15px);
+}
+
+/* Key hints, above the canvas. */
+.wumpus-hint {
+  border-bottom: 1px solid #2a2824;
+  color: #9a9384;
+  text-align: center;
+}
+
+/* What the hunter sees, below the canvas. */
+.wumpus-status {
+  border-top: 1px solid #2a2824;
+}
+
+.window-body .wumpus-touch {
+  display: none;
+  font-family: 'IM Fell English', ui-serif, Georgia, serif;
+  margin: 0;
+  padding: 0 14px 10px;
+  color: #e0a35c;
+  font-size: 13px;
+}
+
+@media (pointer: coarse) and (hover: none) {
+  .window-body .wumpus-touch {
+    display: block;
   }
 }
