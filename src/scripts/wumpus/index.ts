@@ -1,7 +1,9 @@
 // Runs Hunt the Wumpus in its desktop window: keyboard input, drawing on demand, status text.
 
-import { CANVAS_H, CANVAS_W, Game } from './game';
-import { FONT, draw } from './render';
+import { Game } from './game';
+import { CANVAS_H, CANVAS_W } from './geometry';
+import { draw } from './render';
+import { FONT } from './render-kit';
 import { loadSprites } from './sprites';
 import { Ambience } from './audio';
 

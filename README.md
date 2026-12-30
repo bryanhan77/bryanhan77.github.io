@@ -53,8 +53,20 @@ Each game is its own app: a dock icon that opens a desktop window, with its own 
 
 ### Hunt the Wumpus
 
-`src/scripts/wumpus/`: `map.ts` generates caverns, `game.ts` holds the state and rules, `render.ts` draws it,
-`audio.ts` synthesizes the cave ambience (Web Audio, no files), `index.ts` wires it to the window. The pixel-art sprites live in `public/games/hunt-the-wumpus/` and are
-listed in `src/scripts/wumpus/sprites.ts`, which describes each one's size and orientation. A sprite left out
-of that list is drawn with placeholder shapes instead. The menus' background (`menu-background.png`) is listed there too; the dock icon
-(`app-cover.png`, next to the sprites) is set in `src/components/AppIcon.astro`.
+The game is in `src/scripts/wumpus/`:
+
+| File | What it does |
+| --- | --- |
+| `index.ts` | Wires the game to its window: keys, redrawing, the key hints and status line, sound on and off |
+| `map.ts` | Generates caverns (rooms, corridors, hazards) and works out where an arrow flies. No DOM, so it runs in Node |
+| `game.ts` | The rules and menus: moving, bats, firing, the tally |
+| `geometry.ts` | Where things are on the canvas, and the paths characters and arrows follow |
+| `anim.ts` | Plays a movement along a path at a steady speed |
+| `settings.ts` | Options remembered between visits (sound, express movement) |
+| `render.ts` | Draws each screen, using `render-cave.ts` (the cavern), `render-figures.ts` (characters, arrow, reticle) and `render-kit.ts` (colours, font, sprites) |
+| `sprites.ts` | The image list, with each sprite's size and orientation |
+| `audio.ts` | Synthesizes the cave ambience (Web Audio, no audio files) |
+
+The pixel-art sprites and the menus' background (`menu-background.png`) live in `public/games/hunt-the-wumpus/`
+and are listed in `sprites.ts`. A sprite left out of that list is drawn with placeholder shapes instead. The
+dock icon (`app-cover.png`, in the same folder) is set in `src/components/AppIcon.astro`.

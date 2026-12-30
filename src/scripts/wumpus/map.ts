@@ -44,6 +44,9 @@ export const DIFFICULTIES: Record<Difficulty, DifficultySettings> = {
   pro: { label: 'Pro', corridors: 28, pits: 5, bats: 3, batGrab: 0.85, loops: 6 },
 };
 
+/** The difficulties, easiest first, as the menu lists them. */
+export const DIFFICULTY_ORDER: readonly Difficulty[] = ['easy', 'hard', 'pro'];
+
 /** About how many rooms a difficulty has, for the menu. */
 export const roomsFor = (d: Difficulty) => W * H - DIFFICULTIES[d].corridors;
 
@@ -104,7 +107,7 @@ function shuffle<T>(items: T[], rng: Rng): T[] {
   return items;
 }
 
-const pick = <T>(items: T[], rng: Rng): T => items[Math.floor(rng() * items.length)];
+export const pick = <T>(items: readonly T[], rng: Rng = Math.random): T => items[Math.floor(rng() * items.length)];
 
 export interface Walk {
   /** Every cell entered, the last being the room where the walk stops. */
@@ -197,10 +200,11 @@ function chooseArcs(rng: Rng): Arc[] {
       ? [[0, 1], [2, 3]]
       : [[1, 2], [3, 0]];
   }
-  const d = pick([...DIRS], rng);
+  const d = pick(DIRS, rng);
   return [[d, turn(d)]];
 }
 
+/** Per room: the rooms next to it, directly or through a corridor. */
 function adjacency(cave: Pick<Cave, 'room' | 'arcs' | 'links'>): number[][] {
   return cave.room.map((isRoom, c) => {
     if (!isRoom) return [];
@@ -279,7 +283,10 @@ function layout(settings: DifficultySettings, rng: Rng) {
   return { room, links, arcs, rooms };
 }
 
-function placeHazards(difficulty: Difficulty, base: NonNullable<ReturnType<typeof layout>>, rng: Rng): Cave | null {
+type Layout = NonNullable<ReturnType<typeof layout>>;
+
+/** Places the Wumpus, pits, bats and the hunter's start. Returns null if that makes an unfair cavern. */
+function placeHazards(difficulty: Difficulty, base: Layout, rng: Rng): Cave | null {
   const settings = DIFFICULTIES[difficulty];
   const { rooms } = base;
   const adj = adjacency(base);
@@ -313,6 +320,7 @@ function placeHazards(difficulty: Difficulty, base: NonNullable<ReturnType<typeo
   return { difficulty, ...base, adj, wumpus, pits, bats, start, blood, slime };
 }
 
+/** A new random cavern, fair to start in and possible to win. */
 export function generateCave(difficulty: Difficulty, rng: Rng = Math.random): Cave {
   const settings = DIFFICULTIES[difficulty];
   for (let attempt = 0; attempt < 1000; attempt++) {
